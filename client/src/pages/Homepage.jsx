@@ -697,13 +697,13 @@ export default function Homepage() {
                 <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-purple900 to-transparent z-10" />
             </section>
             {/* Why Section */}
-            <section className="w-full min-h-[600px] overflow-x-auto pb-6">
+            <section className="w-full min-h-[600px] overflow-x-auto">
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="flex flex-nowrap overflow-x-auto pb-8"
+                    className="flex flex-nowrap overflow-x-auto"
                 >
                     {reasons.map((reason, index) => (
                         <motion.div
