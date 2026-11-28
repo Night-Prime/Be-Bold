@@ -46,17 +46,26 @@ export default function Homepage() {
     }, [backgrounds.length]);
 
     // Featured products come from the DB only — no template data.
+    let deletedId = localStorage.getItem('productDeletedId');
+    // Check if a product was just deleted from admin
+    const [productsVersion, setProductsVersion] = useState(0);
+    if (deletedId) {
+      localStorage.removeItem('productDeletedId');
+      setProductsVersion(prev => prev + 1);
+    }
+    // Check if a product was just deleted from admin
     // Sections below render only when products are available.
     const [products, setProducts] = useState([]);
     const [productsLoading, setProductsLoading] = useState(true);
+    // eslint-disable-line react-hooks/exhaustive-deps
     useEffect(() => {
         let cancelled = false;
-        productsApi.list({ featured: true })
+        productsApi.list({ featured: true, _t: productsVersion })
             .then(d => { if (!cancelled) setProducts(Array.isArray(d) ? d : []); })
             .catch(() => { if (!cancelled) setProducts([]); })
             .finally(() => { if (!cancelled) setProductsLoading(false); });
         return () => { cancelled = true; };
-    }, []);
+    }, [productsVersion]);
     const highlight = products[0];
 
     const reasons = [

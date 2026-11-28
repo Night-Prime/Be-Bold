@@ -33,7 +33,14 @@ export default function Products() {
   const del = async () => {
     if (!confirmDelete) return;
     setDeleting(true);
-    try { await productsApi.remove(confirmDelete.id); setConfirmDelete(null); load(); }
+    try { 
+      await productsApi.remove(confirmDelete.id);
+      // Set flag to refresh client product list
+      localStorage.setItem('productDeletedId', confirmDelete.id);
+      // Also refresh the local list immediately
+      setList(list.filter(p => p.id !== confirmDelete.id));
+      setConfirmDelete(null); 
+    }
     catch (e) { alert(e.response?.data?.error || 'Delete failed'); }
     finally { setDeleting(false); }
   };

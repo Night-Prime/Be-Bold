@@ -31,6 +31,9 @@ class BaseModel {
     return rows[0];
   }
   async remove(id) {
+    // First delete associated order items that reference this product
+    await pool.query(`DELETE FROM order_items WHERE product_id=$1`, [id]);
+    // Then delete the product
     await pool.query(`DELETE FROM ${this.table} WHERE id=$1`, [id]);
     return true;
   }
