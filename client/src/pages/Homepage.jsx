@@ -10,6 +10,11 @@ import heroBackground from "../assets/images/background-4.jpeg";
 import heroBackground2 from "../assets/images/background-1.jpeg";
 import heroBackground3 from "../assets/images/background-5.jpeg";
 import heroBackground4 from "../assets/images/background-3.jpeg";
+import reflectedImage from "../assets/images/reflected.jpeg";
+import selaImage from "../assets/images/selah.jpeg";
+import olamImage from "../assets/images/olam.jpeg";
+import ramahImage from "../assets/images/ramah.jpeg";
+import tamarImage from "../assets/images/tamar.jpeg";
 
 export default function Homepage() {
     const { scrollY } = useScroll();
@@ -71,35 +76,43 @@ export default function Homepage() {
     const reasons = [
         {
             id: 1,
-            title: "Faith",
+            title: "REFLECTED",
             subtitle: "Rooted in Purpose",
             description: "Beauty that celebrates your God-given identity and divine light within",
-            image: heroBackground,
-            tag: "faith"
+            image: reflectedImage,
+            tag: "Reflected"
         },
         {
             id: 2,
-            title: "Inclusive",
-            subtitle: "Every Shade. Every Story.",
-            description: "Created for all women, all tones, all backgrounds—because beauty has no boundaries",
-            image: heroBackground2,
-            tag: "beauty"
+            title: "SELA",
+            subtitle: "Courage in Every Color",
+            description: "Empowering you to walk confidently in your purpose, unapologetically yourself",
+            image: selaImage,
+            tag: "Sela"
         },
         {
             id: 3,
-            title: "Bold",
-            subtitle: "Courage in Every Color",
-            description: "Empowering you to walk confidently in your purpose, unapologetically yourself",
-            image: heroBackground3,
-            tag: "body"
+            title: "OLAM",
+            subtitle: "Every Shade. Every Story.",
+            description: "Created for all women, all tones, all backgrounds—because beauty has no boundaries",
+            image: olamImage,
+            tag: "Olam"
         },
         {
             id: 4,
-            title: "Quality",
+            title: "RAMAH",
             subtitle: "Excellence You Deserve",
             description: "Premium formulas crafted with care—nourishing, long-lasting, and faith-inspired",
-            image: heroBackground4,
-            tag: "essence"
+            image: ramahImage,
+            tag: "Ramah"
+        },
+        {
+            id: 5,
+            title: "TAMAR",
+            subtitle: "Excellence You Deserve",
+            description: "Premium formulas crafted with care—nourishing, long-lasting, and faith-inspired",
+            image: tamarImage,
+            tag: "Tamar"
         }
     ];
 
@@ -684,19 +697,19 @@ export default function Homepage() {
                 <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-purple900 to-transparent z-10" />
             </section>
             {/* Why Section */}
-            <section className="w-full min-h-[600px]">
+            <section className="w-full min-h-[600px] overflow-x-auto pb-6">
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 min-h-[650px] lg:min-h-[750px]"
+                    className="flex flex-nowrap overflow-x-auto pb-8"
                 >
                     {reasons.map((reason, index) => (
                         <motion.div
                             key={reason.id}
                             variants={cardVariants}
-                            className="relative group overflow-hidden h-[650px] lg:h-[750px]"
+                            className="relative group overflow-hidden h-[650px] lg:h-[750px] min-w-[320px]"
                         >
                             {/* Background Image */}
                             <motion.div
